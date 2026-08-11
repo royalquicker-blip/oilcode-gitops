@@ -1,0 +1,13 @@
+stages:
+  - validate
+
+kustomize:validate:
+  stage: validate
+  tags:
+    - test
+  image: alpine:3.22.5
+  before_script:
+    - apk add --no-cache kubectl
+  script:
+    - kubectl kustomize k8s > /tmp/oilcode-production.yaml
+    - test -s /tmp/oilcode-production.yaml

@@ -1,0 +1,55 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: oilcode
+
+resources:
+  - service-account.yaml
+  - workloads.yaml
+  - services.yaml
+  - ingress.yaml
+  - autoscaling.yaml
+  - availability.yaml
+  - network-policies.yaml
+  - namespace.yaml
+  - data-services.yaml
+
+configMapGenerator:
+  - name: oilcode-config
+    literals:
+      - APP_ENV=production
+      - AUTH_MODE=keycloak
+      - KEYCLOAK_ISSUER=https://keycloak.example.com/realms/oilcode
+      - KEYCLOAK_AUDIENCE=oilcode-api
+      - KEYCLOAK_ROLES_CLIENT_ID=oilcode-api
+      - KEYCLOAK_ADMIN_URL=https://keycloak.example.com
+      - KEYCLOAK_ADMIN_REALM=oilcode
+      - KEYCLOAK_ADMIN_CLIENT_ID=oilcode-user-provisioner
+      - SIM_ENGINE_URL=http://sim-engine:8000
+      - ASSESSOR_URL=http://assessor:8000
+      - AI_ORCHESTRATOR_URL=http://ai-orchestrator:8000
+      - LLM_GATEWAY_URL=https://api.openai.com/v1
+      - LLM_MODEL_ALIAS=gpt-4o-mini
+      - LLM_TIMEOUT_S=30
+      - TICK_INTERVAL_S=0.5
+      - ACCESS_TOKEN_TTL_S=28800
+  - name: oilcode-web-config
+    files:
+      - config.js=web-config.js
+
+generatorOptions:
+  disableNameSuffixHash: true
+
+images:
+  - name: oilcode/api
+    newName: ghcr.io/your-org/oilcode-ktk/api
+    newTag: 49f0507b61eed3d97a418f4a5847f4becfea30c1
+  - name: oilcode/sim-engine
+    newName: ghcr.io/your-org/oilcode-ktk/sim-engine
+    newTag: 49f0507b61eed3d97a418f4a5847f4becfea30c1
+  - name: oilcode/assessor
+    newName: ghcr.io/your-org/oilcode-ktk/assessor
+    newTag: 49f0507b61eed3d97a418f4a5847f4becfea30c1
+  - name: oilcode/web
+    newName: ghcr.io/your-org/oilcode-ktk/web
+    newTag: 49f0507b61eed3d97a418f4a5847f4becfea30c1

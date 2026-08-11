@@ -1,0 +1,69 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: oilcode-api
+  labels:
+    app.kubernetes.io/name: oilcode-api
+spec:
+  selector:
+    app.kubernetes.io/name: oilcode-api
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sim-engine
+  labels:
+    app.kubernetes.io/name: sim-engine
+spec:
+  selector:
+    app.kubernetes.io/name: sim-engine
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: assessor
+  labels:
+    app.kubernetes.io/name: assessor
+spec:
+  selector:
+    app.kubernetes.io/name: assessor
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai-orchestrator
+  labels:
+    app.kubernetes.io/name: ai-orchestrator
+spec:
+  selector:
+    app.kubernetes.io/name: ai-orchestrator
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: oilcode-web
+  labels:
+    app.kubernetes.io/name: oilcode-web
+spec:
+  selector:
+    app.kubernetes.io/name: oilcode-web
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
